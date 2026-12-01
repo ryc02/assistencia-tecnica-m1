@@ -1,0 +1,30 @@
+flowchart LR
+    T([Técnico])
+    A([Administrador])
+    A -. herda .-> T
+    subgraph Sistema
+        U1(Fazer login / logout)
+        U2(Consultar clientes)
+        U3(Cadastrar e atualizar equipamento)
+        U4(Elaborar orçamento com adicionais)
+        U5(Aprovar ou recusar orçamento)
+        U6(Abrir ordem de serviço)
+        U7(Iniciar, concluir ou cancelar OS)
+        U8(Atualizar ficha técnica)
+        U9(Excluir OS aberta)
+        U10(Gerenciar clientes)
+        U11(Excluir equipamento)
+        U12(Gerenciar usuários)
+    end
+    T --- U1
+    T --- U2
+    T --- U3
+    T --- U4
+    T --- U5
+    T --- U6
+    T --- U7
+    T --- U8
+    T --- U9
+    A --- U10
+    A --- U11
+    A --- U12

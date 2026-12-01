@@ -1,0 +1,138 @@
+classDiagram
+    direction LR
+    class Entidade {
+        <<interface>>
+        +possuiId(Long) boolean
+        +exportar() Campos
+    }
+    class EntidadeComId {
+        <<abstract>>
+    }
+    class Pessoa {
+        <<abstract>>
+        -Long id
+        -String nome
+        -String email
+    }
+    class Cliente {
+        -String cpf
+        -String telefone
+        -String logradouro
+        -String numero
+        -String bairro
+        -String cidade
+        -LocalDateTime dataCadastro
+    }
+    class Usuario {
+        -String senha
+        -Cargo cargo
+        +autenticar(String) Usuario
+        +ehAdministrador() boolean
+    }
+    class Cargo {
+        Administrador
+        Tecnico
+    }
+    class Equipamento {
+        -Long id
+        -String tipo
+        -String marca
+        -String modelo
+        -String numeroSerie
+        -String cor
+        -Voltagem voltagem
+        -String descricao
+        -LocalDateTime dataCadastro
+        +pertenceAoCliente(Long) boolean
+    }
+    class Orcamento {
+        -Long id
+        -String descricaoProblema
+        -String diagnostico
+        -BigDecimal valorPecas
+        -BigDecimal valorMaoDeObra
+        -BigDecimal percentualDesconto
+        -BigDecimal valorTotal
+        -StatusOrcamento status
+        -LocalDateTime dataCriacao
+        -List~TipoAdicional~ adicionais
+        +mudar(MudancaDeOrcamento)
+        +aprovado() boolean
+    }
+    class OrdemServico {
+        -Long id
+        -String responsavel
+        -Prioridade prioridade
+        -StatusOrdem status
+        -LocalDateTime dataAbertura
+        -LocalDateTime previsaoConclusao
+        -LocalDateTime dataConclusao
+        -String observacoes
+        -int prazoGarantiaDias
+        +reprogramar(Campos)
+        +mudar(MudancaDeOrdem)
+    }
+    class FichaTecnica {
+        -Long id
+        -EstadoConservacao estadoConservacao
+        -String acessoriosEntregues
+        -Verificacao ligaNormalmente
+        -Verificacao possuiAvarias
+        -String descricaoAvarias
+        -String testeInicial
+        -String observacoesRecebimento
+        -LocalDateTime dataRegistro
+        +atualizar(Campos)
+    }
+    class StatusOrcamento {
+        <<enumeration>>
+        PENDENTE
+        APROVADO
+        RECUSADO
+    }
+    class StatusOrdem {
+        <<enumeration>>
+        ABERTA
+        EM_ANDAMENTO
+        CONCLUIDA
+        CANCELADA
+    }
+    class Prioridade {
+        <<enumeration>>
+        BAIXA
+        NORMAL
+        ALTA
+    }
+    class EstadoConservacao {
+        <<enumeration>>
+        NAO_AVALIADO
+        BOM
+        REGULAR
+        RUIM
+    }
+    class TipoAdicional {
+        <<enumeration>>
+        BACKUP_DADOS
+        LIMPEZA_INTERNA
+        PELICULA_PROTECAO
+        GARANTIA_ESTENDIDA
+        ATENDIMENTO_URGENTE
+    }
+    Entidade <|.. EntidadeComId
+    Entidade <|.. Equipamento
+    Entidade <|.. FichaTecnica
+    EntidadeComId <|-- Pessoa
+    EntidadeComId <|-- Orcamento
+    EntidadeComId <|-- OrdemServico
+    Pessoa <|-- Cliente
+    Pessoa <|-- Usuario
+    Usuario --> Cargo
+    Cliente "1" <-- "0..*" Equipamento : dono
+    Equipamento "1" <-- "0..*" Orcamento : equipamento
+    Orcamento "1" <-- "0..1" OrdemServico : orcamento
+    OrdemServico "1" *-- "1" FichaTecnica : possui
+    Orcamento --> StatusOrcamento
+    Orcamento --> TipoAdicional
+    OrdemServico --> StatusOrdem
+    OrdemServico --> Prioridade
+    FichaTecnica --> EstadoConservacao

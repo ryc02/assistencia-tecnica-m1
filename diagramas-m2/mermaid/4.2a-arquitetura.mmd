@@ -1,0 +1,115 @@
+classDiagram
+    direction LR
+    class AuthFilter {
+        <<WebFilter /*>>
+    }
+    class FrontControllerServlet {
+        <<FrontController /controle>>
+        +doGet()
+        +doPost()
+    }
+    class ApiServlet {
+        <<Servlet /api/*>>
+    }
+    class TokenCsrf
+    class CommandFactory {
+        <<Fábrica>>
+        +criar(acao) ICommand
+    }
+    class RegistroDeComandos
+    class ICommand {
+        <<interface>>
+        +execute(req, resp) String
+    }
+    class ClienteInserirCommand
+    class OrcamentoInserirCommand
+    class OrcamentoAprovarCommand
+    class OrdemServicoInserirCommand
+    class OrdemServicoConcluirCommand
+    class OrdemServicoExcluirCommand
+    class EfetuarLoginCommand
+    class ClienteService {
+        <<Service>>
+    }
+    class OrcamentoService {
+        <<Service>>
+    }
+    class AprovacaoService {
+        <<Service>>
+    }
+    class OrdemServicoService {
+        <<Service>>
+    }
+    class AutenticacaoService {
+        <<Service>>
+    }
+    class GerenciadorTransacao {
+        <<interface>>
+    }
+    class TransactionManager
+    class OrcamentoDAO {
+        <<interface>>
+    }
+    class OrdemServicoDAO {
+        <<interface>>
+    }
+    class UsuarioDAO {
+        <<interface>>
+    }
+    class OrcamentoDAOJDBC
+    class OrdemServicoDAOJDBC
+    class UsuarioDAOJDBC
+    class ConnectionFactory
+    class BuilderDeEntidade {
+        <<abstract Builder>>
+        +build() T
+    }
+    class OrcamentoBuilder
+    class OrdemServicoBuilder
+    class ClienteBuilder
+    class Pbkdf2
+    class JSP {
+        <<View /WEB-INF/views>>
+    }
+    class H2 {
+        <<Banco>>
+    }
+    AuthFilter ..> FrontControllerServlet
+    AuthFilter ..> ApiServlet
+    FrontControllerServlet ..> TokenCsrf
+    FrontControllerServlet ..> CommandFactory
+    CommandFactory o-- RegistroDeComandos
+    CommandFactory ..> ICommand : cria
+    ICommand <|.. ClienteInserirCommand
+    ICommand <|.. OrcamentoInserirCommand
+    ICommand <|.. OrcamentoAprovarCommand
+    ICommand <|.. OrdemServicoInserirCommand
+    ICommand <|.. OrdemServicoConcluirCommand
+    ICommand <|.. OrdemServicoExcluirCommand
+    ICommand <|.. EfetuarLoginCommand
+    OrdemServicoInserirCommand --> ICommand : delega aprovar
+    OrcamentoInserirCommand ..> OrcamentoService
+    OrcamentoAprovarCommand ..> AprovacaoService
+    OrdemServicoExcluirCommand ..> AprovacaoService
+    OrdemServicoConcluirCommand ..> OrdemServicoService
+    ClienteInserirCommand ..> ClienteService
+    EfetuarLoginCommand ..> AutenticacaoService
+    AutenticacaoService ..> Pbkdf2
+    OrcamentoService --> GerenciadorTransacao
+    AprovacaoService --> GerenciadorTransacao
+    OrdemServicoService --> GerenciadorTransacao
+    GerenciadorTransacao <|.. TransactionManager
+    TransactionManager ..> ConnectionFactory
+    OrcamentoService --> OrcamentoDAO
+    AprovacaoService --> OrcamentoDAO
+    OrdemServicoService --> OrdemServicoDAO
+    AutenticacaoService --> UsuarioDAO
+    OrcamentoDAO <|.. OrcamentoDAOJDBC
+    OrdemServicoDAO <|.. OrdemServicoDAOJDBC
+    UsuarioDAO <|.. UsuarioDAOJDBC
+    ConnectionFactory --> H2
+    BuilderDeEntidade <|-- OrcamentoBuilder
+    BuilderDeEntidade <|-- OrdemServicoBuilder
+    BuilderDeEntidade <|-- ClienteBuilder
+    OrcamentoService ..> OrcamentoBuilder
+    FrontControllerServlet ..> JSP : forward

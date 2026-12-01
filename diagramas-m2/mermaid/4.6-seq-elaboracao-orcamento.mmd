@@ -1,0 +1,28 @@
+sequenceDiagram
+    actor U as Usuário
+    participant F as FrontControllerServlet
+    participant C as OrcamentoInserirCommand
+    participant S as OrcamentoService
+    participant T as TransactionManager
+    participant Bd as OrcamentoBuilder
+    participant O as Orcamento
+    participant D as ServicoBase e Decorators
+    participant R as OrcamentoDAO
+    participant B as H2
+    U->>F: POST /controle (acao=orcamento.inserir, equipamentoId, problema, peças, mão de obra, desconto, adicionais)
+    F->>C: execute(req, resp)
+    C->>S: cadastrar(dados)
+    S->>T: executar(transação)
+    S->>Bd: monta orçamento (status PENDENTE)
+    Bd->>O: Orcamento.de(campos)
+    O->>D: ServicoBase(peças, mão de obra)
+    O->>D: AdicionalFactory.decorar(servico, tipo)
+    D-->>O: calcularCusto() com adicionais
+    O->>O: aplica desconto e calcula valorTotal
+    S->>R: inserir(conexao, orcamento)
+    R->>B: INSERT orcamento
+    B-->>R: id
+    T->>B: commit
+    S-->>C: Orcamento
+    C-->>F: redirect orcamento.consultar
+    F-->>U: 303 detalhe do orçamento

@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph PC["Dispositivo do usuário"]
+        N[Navegador Web]
+    end
+    subgraph R["Render.com - Web Service, plano free, região Ohio"]
+        subgraph D["Container Docker: maven 3.9 + Temurin 17"]
+            APP["assistencia-tecnica - Java 17<br/>Tomcat embarcado 9.0.86<br/>Servlets + JSP + API REST - porta 8080"]
+            DB[("H2 2.2.224 modo MySQL<br/>/app/data/assistenciadb")]
+        end
+        DISCO[("Disco persistente 1 GB<br/>/app/data")]
+    end
+    N -- HTTPS --> APP
+    APP -- JDBC --> DB
+    DB --- DISCO

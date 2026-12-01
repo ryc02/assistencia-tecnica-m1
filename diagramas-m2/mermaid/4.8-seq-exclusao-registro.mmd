@@ -1,0 +1,30 @@
+sequenceDiagram
+    actor U as Usuário
+    participant F as FrontControllerServlet
+    participant C as OrdemServicoExcluirCommand
+    participant S as AprovacaoService
+    participant T as TransactionManager
+    participant R as RepositorioAprovacao
+    participant B as H2
+    U->>F: POST acao=ordemServico.excluir (id, csrfToken)
+    F->>C: execute
+    C->>S: excluirOrdemAberta(id)
+    S->>T: executar(transação)
+    S->>R: ordemParaAtualizar(id)
+    R->>B: SELECT FOR UPDATE
+    S->>S: ordem.exigir(ABERTA_PARA_EXCLUIR)
+    alt OS não está ABERTA
+        S-->>T: ConflictException
+        T->>B: rollback
+        C-->>U: HTTP 409, registros preservados
+    else OS ABERTA
+        S->>R: orcamentoDaOrdem(ordem)
+        S->>R: remover(ordemId)
+        R->>B: DELETE ficha_tecnica
+        R->>B: DELETE ordem_servico
+        S->>S: orcamento.mudar(VOLTAR_PARA_PENDENTE)
+        S->>R: atualizar(orcamento)
+        R->>B: UPDATE orcamento
+        T->>B: commit
+        C-->>U: 303 ordemServico.listar
+    end
