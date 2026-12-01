@@ -219,6 +219,45 @@ inclusive nas entidades:
 | 8 | No máximo duas variáveis de instância | As entidades são árvores de composição: `Orcamento` = `Identificador` (herdado de `EntidadeComId`) + `ConteudoOrcamento`, que = `Solicitacao` + `Proposta`, etc. Os 10+ atributos exigidos pela especificação continuam existindo, distribuídos nas partes |
 | 9 | Sem getters/setters | Os objetos se exportam (`exportar()` devolve `Campos`) e mudam de estado só por comportamento (`mudar(APROVAR)`, `mudar(RECUSAR)`, `mudar(INICIAR)`, `mudar(CONCLUIR)`, `reprogramar(...)`). As JSPs recebem mapas prontos pela classe `Visao` |
 
+## Diagramas UML (Astah)
+
+Os diagramas foram feitos no **Astah UML** a partir do código: os da M1 seguem o código da entrega da M1 e os da
+M2 seguem o código atual. Para abrir e editar, use os projetos `.asta`:
+[`diagramas/m1/assistencia-tecnica-m1.asta`](diagramas/m1/assistencia-tecnica-m1.asta) e
+[`diagramas/m2/assistencia-tecnica-m2.asta`](diagramas/m2/assistencia-tecnica-m2.asta).
+Para gerar tudo de novo (projetos e imagens): `diagramas\gerador\gerar-diagramas.bat`.
+
+### M1
+
+| Diagrama | Imagem |
+|----------|--------|
+| M1-1 Classes de domínio | [M1-1-classes-dominio.png](diagramas/m1/png/M1-1-classes-dominio.png) |
+| M1-2 Arquitetura e padrões | [M1-2-arquitetura.png](diagramas/m1/png/M1-2-arquitetura.png) |
+| M1-3 Casos de uso | [M1-3-casos-de-uso.png](diagramas/m1/png/M1-3-casos-de-uso.png) |
+| M1-4 Implantação | [M1-4-implantacao.png](diagramas/m1/png/M1-4-implantacao.png) |
+| M1-5 SD01 Abertura de OS | [M1-5-seq-abertura-os.png](diagramas/m1/png/M1-5-seq-abertura-os.png) |
+| M1-6 SD02 Elaboração de orçamento | [M1-6-seq-elaboracao-orcamento.png](diagramas/m1/png/M1-6-seq-elaboracao-orcamento.png) |
+| M1-7 SD03 Aprovação e conclusão | [M1-7-seq-aprovacao-conclusao.png](diagramas/m1/png/M1-7-seq-aprovacao-conclusao.png) |
+| M1-8 SD04 Exclusão de OS | [M1-8-seq-exclusao-os.png](diagramas/m1/png/M1-8-seq-exclusao-os.png) |
+
+### M2
+
+| Diagrama | Imagem |
+|----------|--------|
+| 4.1 Classes de domínio | [4.1-classes-dominio.png](diagramas/m2/png/4.1-classes-dominio.png) |
+| 4.1b Composição: Cliente e Usuário | [4.1b-composicao-cliente-usuario.png](diagramas/m2/png/4.1b-composicao-cliente-usuario.png) |
+| 4.1c Composição: Equipamento e Orçamento | [4.1c-composicao-equipamento-orcamento.png](diagramas/m2/png/4.1c-composicao-equipamento-orcamento.png) |
+| 4.1d Composição: Ordem de Serviço e Ficha Técnica | [4.1d-composicao-ordem-ficha.png](diagramas/m2/png/4.1d-composicao-ordem-ficha.png) |
+| 4.2a Arquitetura e padrões | [4.2a-arquitetura.png](diagramas/m2/png/4.2a-arquitetura.png) |
+| 4.2b Decorator (adicionais do orçamento) | [4.2b-decorator.png](diagramas/m2/png/4.2b-decorator.png) |
+| 4.2c API REST | [4.2c-api-rest.png](diagramas/m2/png/4.2c-api-rest.png) |
+| 4.3 Casos de uso | [4.3-casos-de-uso.png](diagramas/m2/png/4.3-casos-de-uso.png) |
+| 4.4 Implantação | [4.4-implantacao.png](diagramas/m2/png/4.4-implantacao.png) |
+| 4.5 SD Abertura de OS | [4.5-seq-abertura-os.png](diagramas/m2/png/4.5-seq-abertura-os.png) |
+| 4.6 SD Elaboração de orçamento | [4.6-seq-elaboracao-orcamento.png](diagramas/m2/png/4.6-seq-elaboracao-orcamento.png) |
+| 4.7 SD Aprovação e conclusão | [4.7-seq-aprovacao-conclusao.png](diagramas/m2/png/4.7-seq-aprovacao-conclusao.png) |
+| 4.8 SD Exclusão de OS | [4.8-seq-exclusao-os.png](diagramas/m2/png/4.8-seq-exclusao-os.png) |
+
 ## Autores — G22
 
 - Rychard
