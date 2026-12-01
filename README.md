@@ -21,8 +21,12 @@ todo o código, **API REST**, **testes unitários automatizados** e correção d
 ## Como executar
 
 ```powershell
+git clone https://github.com/ryc02/assistencia-tecnica-m1.git
+cd assistencia-tecnica-m1
 .\mvnw.cmd compile exec:exec
 ```
+
+Se o projeto já estiver na máquina, troque as duas primeiras linhas por `cd` até a pasta do projeto.
 
 Aguarde a mensagem `Servidor Assistência Técnica rodando em: http://localhost:8080/controle` e deixe o
 terminal aberto (`Ctrl + C` encerra o servidor).
@@ -59,7 +63,8 @@ integração nunca usam esse arquivo: cada teste cria um banco H2 novo em memór
 
 ## Testes automatizados
 
-```bash
+```powershell
+cd assistencia-tecnica-m1
 .\mvnw.cmd test
 ```
 
